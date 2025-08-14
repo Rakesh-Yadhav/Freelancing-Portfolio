@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Simple blog homepage with posts grid." />
+  <title>MyTech Blog — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config: extend as needed
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Optional custom styles */
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+
+<body class="font-sans text-slate-800 bg-white">
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="index.html" class="font-extrabold text-xl">MyTech<span class="text-indigo-600">Blog</span></a>
+      <nav class="hidden md:flex gap-6">
+        <a href="index.html" class="hover:text-indigo-700">Home</a>
+        <a href="#" class="hover:text-indigo-700">About</a>
+      </nav>
+      <button id="mobile-menu-button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center rounded-lg border px-3 py-2">
+        <span class="sr-only">Toggle menu</span>
+        ☰
+      </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden hidden border-t border-slate-200">
+      <nav class="px-4 py-3 flex flex-col gap-3">
+        <a href="index.html" class="hover:text-indigo-700">Home</a>
+        <a href="#" class="hover:text-indigo-700">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-extrabold mb-6">Latest Posts</h1>
+    <section class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Repeatable Post Card -->
+      <article class="rounded-2xl border overflow-hidden">
+        <img src="assets/post1.jpg" alt="Post 1 cover" class="w-full h-40 object-cover" />
+        <div class="p-5">
+          <h2 class="font-semibold"><a href="post.html" class="hover:underline">Getting Started with Tailwind CSS</a></h2>
+          <p class="text-sm text-slate-600 mt-1">A quick intro to building fast UIs.</p>
+          <p class="text-xs text-slate-500 mt-2">Aug 1, 2025 • 4 min read</p>
+        </div>
+      </article>
+      <article class="rounded-2xl border overflow-hidden">
+        <img src="assets/post2.jpg" alt="Post 2 cover" class="w-full h-40 object-cover" />
+        <div class="p-5">
+          <h2 class="font-semibold"><a href="post.html" class="hover:underline">JavaScript DOM Tips</a></h2>
+          <p class="text-sm text-slate-600 mt-1">Small techniques for cleaner code.</p>
+          <p class="text-xs text-slate-500 mt-2">Jul 28, 2025 • 3 min read</p>
+        </div>
+      </article>
+      <article class="rounded-2xl border overflow-hidden">
+        <img src="assets/post3.jpg" alt="Post 3 cover" class="w-full h-40 object-cover" />
+        <div class="p-5">
+          <h2 class="font-semibold"><a href="post.html" class="hover:underline">Deploying to Netlify</a></h2>
+          <p class="text-sm text-slate-600 mt-1">From zero to live in minutes.</p>
+          <p class="text-xs text-slate-500 mt-2">Jul 15, 2025 • 5 min read</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 py-6 text-center text-sm text-slate-600">
+    © <span id="year"></span> MyTechBlog.
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  
+<script>
+  // Accessible mobile menu toggle
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('mobile-menu-button');
+    const menu = document.getElementById('mobile-menu');
+    if(!btn || !menu) return;
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      menu.classList.toggle('hidden');
+    });
+  });
+</script>
+
+</body>
+</html>

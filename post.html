@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Single blog post template." />
+  <title>Getting Started with Tailwind CSS — MyTech Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config: extend as needed
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Optional custom styles */
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+
+<body class="font-sans text-slate-800 bg-white">
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="index.html" class="font-extrabold text-xl">MyTech<span class="text-indigo-600">Blog</span></a>
+      <nav class="hidden md:flex gap-6">
+        <a href="index.html" class="hover:text-indigo-700">Home</a>
+      </nav>
+      <button id="mobile-menu-button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center rounded-lg border px-3 py-2">
+        <span class="sr-only">Toggle menu</span>
+        ☰
+      </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden hidden border-t border-slate-200">
+      <nav class="px-4 py-3 flex flex-col gap-3">
+        <a href="index.html" class="hover:text-indigo-700">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <article class="max-w-3xl mx-auto px-4 py-12 prose prose-slate">
+    <h1>Getting Started with Tailwind CSS</h1>
+    <p class="lead">Tailwind lets you build modern UIs quickly using utility classes.</p>
+    <p>In this post template, swap the text with your own article. Keep paragraphs short, add headings, and include code or images when useful.</p>
+    <h2>Why Tailwind?</h2>
+    <ul>
+      <li>Build fast without leaving your HTML.</li>
+      <li>Design systems are easier to keep consistent.</li>
+      <li>Great for prototyping and production.</li>
+    </ul>
+    <h2>Next Steps</h2>
+    <p>Replace this content, update the date on the homepage cards, and duplicate <code>post.html</code> for more posts.</p>
+  </article>
+
+  <footer class="border-t border-slate-200 py-6 text-center text-sm text-slate-600">
+    © <span id="year"></span> MyTechBlog.
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  
+<script>
+  // Accessible mobile menu toggle
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('mobile-menu-button');
+    const menu = document.getElementById('mobile-menu');
+    if(!btn || !menu) return;
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      menu.classList.toggle('hidden');
+    });
+  });
+</script>
+
+</body>
+</html>

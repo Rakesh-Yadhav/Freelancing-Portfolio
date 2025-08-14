@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Coffee shop contact page." />
+  <title>CoffeeCo — Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config: extend as needed
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Optional custom styles */
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+
+<body class="font-sans text-slate-800 bg-white">
+  
+<header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+    <a href="index.html" class="font-extrabold text-xl">Coffee<span class="text-amber-600">Co</span></a>
+    <nav class="hidden md:flex gap-6" aria-label="Primary">
+      <a href="index.html" class="hover:text-amber-700">Home</a>
+      <a href="menu.html" class="hover:text-amber-700">Menu</a>
+      <a href="contact.html" class="hover:text-amber-700">Contact</a>
+    </nav>
+    <button id="mobile-menu-button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center rounded-lg border px-3 py-2">
+      <span class="sr-only">Toggle menu</span>
+      ☰
+    </button>
+  </div>
+  <div id="mobile-menu" class="md:hidden hidden border-t border-slate-200">
+    <nav class="px-4 py-3 flex flex-col gap-3">
+      <a href="index.html" class="hover:text-amber-700">Home</a>
+      <a href="menu.html" class="hover:text-amber-700">Menu</a>
+      <a href="contact.html" class="hover:text-amber-700">Contact</a>
+    </nav>
+  </div>
+</header>
+
+  <main class="max-w-3xl mx-auto px-4 py-16">
+    <h1 class="text-3xl font-extrabold mb-6">Contact Us</h1>
+    <div class="grid md:grid-cols-2 gap-8">
+      <form class="grid gap-4" onsubmit="event.preventDefault(); alert('Thanks! This demo form does not submit.');">
+        <label class="grid gap-1">
+          <span class="text-sm">Your Name</span>
+          <input type="text" required class="border rounded-xl px-3 py-2" placeholder="Jane Doe" />
+        </label>
+        <label class="grid gap-1">
+          <span class="text-sm">Email</span>
+          <input type="email" required class="border rounded-xl px-3 py-2" placeholder="you@example.com" />
+        </label>
+        <label class="grid gap-1">
+          <span class="text-sm">Message</span>
+          <textarea required rows="5" class="border rounded-xl px-3 py-2" placeholder="How can we help?"></textarea>
+        </label>
+        <button class="rounded-xl bg-amber-600 text-white px-5 py-3 hover:bg-amber-700 w-max">Send</button>
+      </form>
+      <section class="space-y-3">
+        <h2 class="text-xl font-semibold">Visit Us</h2>
+        <p>123 Roast Street, Bean City</p>
+        <p><strong>Hours:</strong> Mon–Sat 7:00–19:00, Sun 8:00–16:00</p>
+        <iframe title="Map placeholder" class="w-full h-56 rounded-2xl border" srcdoc="<style>body,html{margin:0;height:100%;}</style><div style='display:flex;align-items:center;justify-content:center;height:100%;font-family:sans-serif;color:#334155;background:#E2E8F0'>Map goes here</div>"></iframe>
+      </section>
+    </div>
+  </main>
+  
+<script>
+  // Accessible mobile menu toggle
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('mobile-menu-button');
+    const menu = document.getElementById('mobile-menu');
+    if(!btn || !menu) return;
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      menu.classList.toggle('hidden');
+    });
+  });
+</script>
+
+</body>
+</html>
